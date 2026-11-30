@@ -43,7 +43,7 @@ private struct RatesView: View {
                                 .keyboardType(.decimalPad)
                                 .multilineTextAlignment(.trailing)
                         }
-                        if let value = try? Double.FormatStyle.number.parseStrategy.parse(amount),
+                        if let value = try? FloatingPointFormatStyle<Double>.number.parseStrategy.parse(amount),
                            value.isFinite,
                            value >= 0, (value * selected.rate).isFinite {
                             LabeledContent("Converted amount") {
