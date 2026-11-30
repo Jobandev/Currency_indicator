@@ -1,0 +1,29 @@
+name: Build GetMeRate for iPhone
+
+on:
+  push:
+    branches: [ios/getmerate-build]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  simulator-build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate the Xcode project
+        working-directory: ios
+        run: xcodegen generate
+      - name: Build for iPhone Simulator
+        working-directory: ios
+        run: |
+          xcodebuild build \
+            -project GetMeRate.xcodeproj \
+            -scheme GetMeRate \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO
